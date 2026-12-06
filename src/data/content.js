@@ -108,11 +108,11 @@ export const PROJECTS = [
     ],
   },
   {
-    title: 'secure-api',
-    slug: 'secure-api',
+    title: 'secureapi',
+    slug: 'secureapi',
     description: 'An Express REST API with JWT auth and RBAC.',
     about:
-      'secure-api is an Express REST API with cookie-based JWT sessions and role-based access control. Admin, creator, and visitor roles gate protected book routes for add, update, and delete.',
+      'secureapi is an Express REST API with cookie-based JWT sessions and role-based access control. Admin, creator, and visitor roles gate protected book routes for add, update, and delete.',
     image: secureapiImage,
     period: '2025',
     kind: 'Personal',
@@ -132,7 +132,9 @@ export function projectSlug(item) {
 
 export function getProjectBySlug(slug) {
   const key = decodeURIComponent(slug || '').toLowerCase();
-  return PROJECTS.find((item) => projectSlug(item) === key) ?? null;
+  const aliases = { 'secure-api': 'secureapi' };
+  const resolved = aliases[key] || key;
+  return PROJECTS.find((item) => projectSlug(item) === resolved) ?? null;
 }
 
 export { BLOGS } from './blogs';

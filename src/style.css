@@ -678,9 +678,9 @@ h2 {
   background: var(--scroll-thumb-hover);
 }
 .proj-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 .proj-card {
   flex: 0 0 270px;
@@ -1560,8 +1560,8 @@ html.palette-open .skip {
     padding-top: 32px;
   }
   .hero-bg {
-    opacity: 0.32;
-  }
+  .proj-grid .proj-card-img {
+    width: 108px;
   .hero-top {
     gap: 18px;
   }
