@@ -26,6 +26,9 @@
   --dotted-dot: color-mix(in srgb, var(--muted) 78%, var(--border));
   --dotted-dot-length: 6px;
   --dotted-step: 14px;
+  --scroll-track: #0a0a0a;
+  --scroll-thumb: #2b2b2b;
+  --scroll-thumb-hover: #3a3a3a;
   --sec-gap: 56px;
   --contrib-0: #1a1a1a;
   --contrib-1: color-mix(in srgb, var(--ok) 28%, var(--bg2));
@@ -46,6 +49,9 @@
   --okbg: #e2f5e9;
   --shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
   --dotted-dot: color-mix(in srgb, var(--muted) 70%, var(--border));
+  --scroll-track: var(--bg2);
+  --scroll-thumb: #c5c5c0;
+  --scroll-thumb-hover: #a8a8a2;
 }
 * {
   box-sizing: border-box;
@@ -655,21 +661,21 @@ h2 {
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: #2b2b2b #0a0a0a;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
 }
 .proj-scroller::-webkit-scrollbar {
   height: 6px;
 }
 .proj-scroller::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: var(--scroll-track);
   border-radius: 99px;
 }
 .proj-scroller::-webkit-scrollbar-thumb {
-  background: #2b2b2b;
+  background: var(--scroll-thumb);
   border-radius: 99px;
 }
 .proj-scroller::-webkit-scrollbar-thumb:hover {
-  background: #3a3a3a;
+  background: var(--scroll-thumb-hover);
 }
 .proj-grid {
   display: grid;
