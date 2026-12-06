@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import { projectSlug } from '../data/content';
 import { SectionHead } from './SectionHead';
 
-export function ProjectItem({ item }) {
+export function ProjectItem({ item, compact = false }) {
   return (
-    <article className="proj-card rv">
+    <article className={compact ? 'proj-card proj-card--row rv' : 'proj-card rv'}>
       <Link className="proj-card-link" to={`/project/${projectSlug(item)}`}>
         {item.image ? (
           <img className="proj-card-img" src={item.image} alt="" />

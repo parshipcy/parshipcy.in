@@ -22,7 +22,7 @@ export function ProjectsPage() {
         </header>
         <div className="proj-grid">
           {PROJECTS.map((item) => (
-            <ProjectItem key={item.title} item={item} />
+            <ProjectItem key={item.title} item={item} compact />
           ))}
         </div>
       </main>

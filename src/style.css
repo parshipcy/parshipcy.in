@@ -699,6 +699,33 @@ h2 {
   width: 100%;
   max-width: none;
 }
+.proj-card--row .proj-card-link {
+  flex-direction: row;
+  align-items: stretch;
+}
+.proj-card--row .proj-card-img {
+  width: 128px;
+  flex: none;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  align-self: stretch;
+  object-fit: cover;
+}
+.proj-card--row .proj-card-copy {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.proj-card--row h3 {
+  font-size: 15px;
+}
+.proj-card--row .desc {
+  margin-top: 4px;
+  font-size: 13px;
+}
 .proj-card-link {
   display: flex;
   flex-direction: column;
@@ -1560,8 +1587,11 @@ html.palette-open .skip {
     padding-top: 32px;
   }
   .hero-bg {
-  .proj-grid .proj-card-img {
-    width: 108px;
+    opacity: 0.32;
+  }
+  .proj-card--row .proj-card-img {
+    width: 96px;
+  }
   .hero-top {
     gap: 18px;
   }
