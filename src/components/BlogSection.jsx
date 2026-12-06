@@ -1,22 +1,19 @@
 import { Link } from 'react-router-dom';
 import { Icon } from './Icon';
 import { fmtDate } from '../utils/motion';
-import { SpiralCta } from './SpiralCta';
+import { SectionHead } from './SectionHead';
 
 export function BlogPostRow({ post }) {
   return (
     <Link className="post rv" to={`/blog/${post.slug}`}>
-      <div>
+      <div className="post-copy">
         <h3>{post.title}</h3>
         <p>{post.description}</p>
-        <time dateTime={post.date}>
-          <Icon name="cal" />
-          {fmtDate(post.date)}
-        </time>
       </div>
-      <span className="read">
-        Read more <Icon name="arrow" />
-      </span>
+      <time dateTime={post.date}>
+        <Icon name="cal" />
+        {fmtDate(post.date)}
+      </time>
     </Link>
   );
 }
@@ -38,21 +35,12 @@ export function BlogSection({ items, visible }) {
 
   return (
     <section id="blog" className="sec blog-sec" aria-labelledby="h-blog">
-      <h2 id="h-blog" className="rv">
-        Blogs
-      </h2>
+      <SectionHead id="h-blog" title="Blogs" to="/blog" />
       <div>
         {shown.map((post) => (
           <BlogPostRow key={post.slug} post={post} />
         ))}
       </div>
-      <SpiralCta
-        to="/blog"
-        side="left"
-        id="blog"
-        lead="This is just a preview"
-        action="see all blogs"
-      />
     </section>
   );
 }

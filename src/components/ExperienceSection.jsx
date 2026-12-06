@@ -1,4 +1,4 @@
-import { SpiralCta } from './SpiralCta';
+import { SectionHead } from './SectionHead';
 
 export function ExpItem({ e, showDetails = false }) {
   const kind = e.type || e.program;
@@ -6,7 +6,7 @@ export function ExpItem({ e, showDetails = false }) {
     <article className="exp rv">
       <div className="exp-main">
         {e.logo ? (
-          <img className="exp-logo" src={e.logo} alt="" width={24} height={24} />
+          <img className="exp-logo" src={e.logo} alt="" width={28} height={28} />
         ) : null}
         <p className="exp-line">
           {e.type || e.role}
@@ -64,22 +64,12 @@ export function ExpItem({ e, showDetails = false }) {
 export function ExperienceSection({ items }) {
   return (
     <section id="work" className="sec work-sec" aria-labelledby="h-work">
-      <h2 id="h-work" className="rv">
-        Experience
-      </h2>
+      <SectionHead id="h-work" title="Experience" to="/experience" />
       <div>
         {items.map((e) => (
           <ExpItem key={e.company + e.period} e={e} />
         ))}
       </div>
-      <SpiralCta
-        to="/experience"
-        side="right"
-        point="down"
-        id="experience"
-        lead="This is just a preview"
-        action="see all info"
-      />
     </section>
   );
 }

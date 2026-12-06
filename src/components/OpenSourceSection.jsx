@@ -4,7 +4,7 @@ import {
   contributionsToWeeks,
   useGitHubContributions,
 } from '../hooks/useGitHubContributions';
-import { SpiralCta } from './SpiralCta';
+import { SectionHead } from './SectionHead';
 
 function mergedPrCount(org) {
   return org.prs.filter((item) => item.kind !== 'issue').length;
@@ -21,9 +21,12 @@ export function OpenSourceSection() {
 
   return (
     <section id="opensource" className="sec oss-sec" aria-labelledby="h-oss">
-      <h2 id="h-oss" className="rv">
-        Open Source
-      </h2>
+      <SectionHead
+        id="h-oss"
+        title="Open Source"
+        to="/opensource"
+        label="See PRs"
+      />
 
       <div className="oss-graph rv">
         {error ? (
@@ -87,13 +90,6 @@ export function OpenSourceSection() {
           </p>
         )}
       </div>
-      <SpiralCta
-        to="/opensource"
-        side="left"
-        id="oss"
-        lead="There's more than the graph."
-        action="see my PRs"
-      />
     </section>
   );
 }

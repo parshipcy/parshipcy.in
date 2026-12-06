@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { projectSlug } from '../data/content';
-import { SpiralCta } from './SpiralCta';
+import { SectionHead } from './SectionHead';
 
 export function ProjectItem({ item }) {
   return (
@@ -24,22 +24,12 @@ export function ProjectSection({ items, visible }) {
 
   return (
     <section id="projects" className="sec project-sec" aria-labelledby="h-projects">
-      <h2 id="h-projects" className="rv">
-        Projects
-      </h2>
+      <SectionHead id="h-projects" title="Projects" to="/projects" />
       <div className="proj-scroller">
         {shown.map((item) => (
           <ProjectItem key={item.title} item={item} />
         ))}
       </div>
-      <SpiralCta
-        to="/projects"
-        side="right"
-        point="down"
-        id="projects"
-        lead="This is just a preview"
-        action="see all projects"
-      />
     </section>
   );
 }
