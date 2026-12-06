@@ -6,7 +6,6 @@ import { Icon } from '../components/Icon';
 import { Layout } from '../components/Layout';
 import { getBlogBySlug } from '../data/blogs';
 import { usePageObservers } from '../hooks/usePageObservers';
-import { fmtDate } from '../utils/motion';
 
 export function BlogPostPage() {
   const { slug } = useParams();
@@ -27,9 +26,6 @@ export function BlogPostPage() {
             All blogs
           </Link>
           <h1 className="page-title">{post.title}</h1>
-          <p className="muted blog-date">
-            <time dateTime={post.date}>{fmtDate(post.date)}</time>
-          </p>
         </header>
         <BlogContent blocks={post.blocks} />
       </main>

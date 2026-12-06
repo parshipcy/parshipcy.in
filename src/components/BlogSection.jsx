@@ -1,18 +1,17 @@
 import { Link } from 'react-router-dom';
-import { Icon } from './Icon';
-import { fmtDate } from '../utils/motion';
 import { SectionHead } from './SectionHead';
 
 export function BlogPostRow({ post }) {
+  const year = post.date.slice(0, 4);
+
   return (
     <Link className="post rv" to={`/blog/${post.slug}`}>
       <div className="post-copy">
         <h3>{post.title}</h3>
         <p>{post.description}</p>
       </div>
-      <time dateTime={post.date}>
-        <Icon name="cal" />
-        {fmtDate(post.date)}
+      <time className="post-year" dateTime={post.date}>
+        {year}
       </time>
     </Link>
   );

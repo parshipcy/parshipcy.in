@@ -1,9 +1,12 @@
+import { Link } from 'react-router-dom';
 import { CONFIG } from '../data/content';
 import { OSS_REPOS } from '../data/opensource';
 import {
   contributionsToWeeks,
   useGitHubContributions,
 } from '../hooks/useGitHubContributions';
+import { saveHomeScroll } from '../utils/homeScroll';
+import { Icon } from './Icon';
 import { SectionHead } from './SectionHead';
 
 function mergedPrCount(org) {
@@ -21,12 +24,7 @@ export function OpenSourceSection() {
 
   return (
     <section id="opensource" className="sec oss-sec" aria-labelledby="h-oss">
-      <SectionHead
-        id="h-oss"
-        title="Open Source"
-        to="/opensource"
-        label="See PRs"
-      />
+      <SectionHead id="h-oss" title="Open Source" />
 
       <div className="oss-graph rv">
         {error ? (
@@ -90,6 +88,15 @@ export function OpenSourceSection() {
           </p>
         )}
       </div>
+      <Link
+        className="oss-more rv"
+        to="/opensource"
+        preventScrollReset
+        onClick={() => saveHomeScroll()}
+      >
+        View contributions
+        <Icon name="arrowUpRight" />
+      </Link>
     </section>
   );
 }
