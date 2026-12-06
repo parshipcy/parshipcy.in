@@ -6,7 +6,7 @@ export function ExpItem({ e, showDetails = false }) {
     <article className="exp rv">
       <div className="exp-main">
         {e.logo ? (
-          <img className="exp-logo" src={e.logo} alt="" width={32} height={32} />
+          <img className="exp-logo" src={e.logo} alt="" width={24} height={24} />
         ) : null}
         <p className="exp-line">
           {e.type || e.role}
