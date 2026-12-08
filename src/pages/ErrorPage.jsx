@@ -26,7 +26,7 @@ export function ErrorPage() {
           </p>
           <p className="error-lead">This path isn&apos;t on the map.</p>
           <Link className="btn error-home" to="/">
-            Back home
+            Home
           </Link>
         </div>
       </main>

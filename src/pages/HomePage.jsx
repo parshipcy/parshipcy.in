@@ -5,7 +5,6 @@ import { ExperienceSection } from '../components/ExperienceSection';
 import { Hero } from '../components/Hero';
 import { HeroBanner } from '../components/HeroBanner';
 import { Layout } from '../components/Layout';
-import { MailSection } from '../components/MailSection';
 import { OpenSourceSection } from '../components/OpenSourceSection';
 import { ProjectSection } from '../components/ProjectSection';
 import { SkillsSection } from '../components/SkillsSection';
@@ -32,7 +31,6 @@ export function HomePage() {
         <OpenSourceSection />
         <ProjectSection items={PROJECTS} visible={VISIBLE.projects} />
         <SkillsSection />
-        <MailSection />
         <TalkCta />
         <figure className="quote quote--scene rv">
           <div className="quote-body">

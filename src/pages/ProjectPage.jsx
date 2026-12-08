@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { Layout } from '../components/Layout';
+import { SkillChip } from '../components/SkillChip';
 import { getProjectBySlug } from '../data/content';
 import { usePageObservers } from '../hooks/usePageObservers';
 import { ErrorPage } from './ErrorPage';
@@ -33,19 +34,22 @@ export function ProjectPage() {
           <img className="proj-detail-img rv" src={item.image} alt="" />
         ) : null}
         {item.about ? <p className="proj-detail-about rv">{item.about}</p> : null}
+        {item.tags?.length ? (
+          <div className="proj-detail-tech rv">
+            <span className="proj-tech-label">Technologies used</span>
+            <ul className="proj-tags">
+              {item.tags.map((tag) => (
+                <li key={tag}>
+                  <SkillChip name={tag} compact />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         {item.highlights?.length ? (
           <ul className="exp-highlights proj-detail-list rv">
-            {item.highlights.map((line, i) => (
-              <li key={line}>
-                {i === 0 ? (
-                  <>
-                    <span className="proj-tech-label">Technologies used:</span>
-                    {` ${line}`}
-                  </>
-                ) : (
-                  line
-                )}
-              </li>
+            {item.highlights.slice(item.tags?.length ? 1 : 0).map((line) => (
+              <li key={line}>{line}</li>
             ))}
           </ul>
         ) : null}

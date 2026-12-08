@@ -15,7 +15,7 @@ export function OssPage() {
         <header className="page-head rv">
           <Link className="page-back" to="/" preventScrollReset>
             <Icon name="arrowLeft" />
-            Back home
+            Home
           </Link>
           <h1 className="page-title">Open Source</h1>
           <p className="page-sub">

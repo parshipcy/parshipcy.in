@@ -412,6 +412,7 @@ h2,
 .hero-pills {
   margin: 0;
   flex: none;
+  align-items: center;
 }
 
 .connect-pills {
@@ -707,17 +708,39 @@ h2,
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.proj-detail-tech {
+  margin: 4px 0 16px;
+}
+
+.proj-detail-tech .proj-tech-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.proj-detail-tech .proj-tags {
+  margin-top: 0;
 }
 
 .proj-tags li {
   display: inline-flex;
-  align-items: center;
-  padding: 3px 8px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
+}
+
+.skill-chip-sm {
+  padding: 4px 8px 4px 5px;
+  gap: 4px;
   font-size: 11px;
   color: var(--muted);
-  background: var(--bg2);
+}
+
+.skill-chip-sm .skill-logo {
+  width: 11px;
+  height: 11px;
 }
 
 .proj-see-all {
@@ -739,7 +762,7 @@ h2,
 .skill-chip {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   padding: 6px 12px 6px 8px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -751,8 +774,8 @@ h2,
 }
 
 .skill-logo {
-  width: 16px;
-  height: 16px;
+  width: 12px;
+  height: 12px;
   object-fit: contain;
   flex: none;
 }
@@ -949,7 +972,7 @@ h2,
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  padding: 18px 0 36px;
+  padding: 18px 0 20px;
   text-align: center;
   border-top: 1px solid var(--border);
 }
@@ -1063,47 +1086,10 @@ h2,
   margin-left: 16px;
 }
 
-.talk-cta-hi {
-  position: absolute;
-  left: 6px;
-  top: calc(100% + 10px);
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--text);
-  color: var(--bg);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1px;
-  line-height: 1.1;
-  white-space: nowrap;
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.12),
-    0 1px 2px rgba(0, 0, 0, 0.08);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.18s var(--ease);
-}
-
-.talk-cta-hi::before {
-  content: '';
-  position: absolute;
-  left: 14px;
-  bottom: 100%;
-  border: 6px solid transparent;
-  border-bottom-color: var(--text);
-}
-
-.talk-cta-btn:hover .talk-cta-hi,
-.talk-cta-btn:focus-visible .talk-cta-hi,
-.talk-cta-btn:focus .talk-cta-hi {
-  opacity: 1;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .talk-cta-inner,
   .talk-cta-plus,
-  .talk-cta-label,
-  .talk-cta-hi {
+  .talk-cta-label {
     transition: none;
   }
 }

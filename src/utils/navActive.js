@@ -2,7 +2,6 @@ const SECTION_NAV_MAP = {
   home: 'home',
   work: 'work',
   opensource: 'opensource',
-  mail: 'mail',
   projects: 'projects',
 };
 

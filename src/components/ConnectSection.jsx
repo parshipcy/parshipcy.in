@@ -1,11 +1,6 @@
-import { Link } from 'react-router-dom';
 import { CONFIG } from '../data/content';
 import { Icon } from './Icon';
-import { useHomeSectionNav } from '../hooks/useHomeSectionNav';
-import { sectionHref } from '../utils/homeSectionNav';
-
 export function ConnectSection() {
-  const onNavClick = useHomeSectionNav();
   const github = CONFIG.socials.find((s) => s.id === 'github');
   const linkedin = CONFIG.socials.find((s) => s.id === 'linkedin');
 
@@ -16,19 +11,14 @@ export function ConnectSection() {
       </h2>
       <ul className="connect-pills rv">
         <li>
-          <Link className="pill pill-solid" to="/resume">
-            <Icon name="file" />
-            Resume
-          </Link>
-        </li>
-        <li>
           <a
             className="pill pill-solid"
-            href={sectionHref('mail')}
-            onClick={(e) => onNavClick(e, 'mail')}
+            href={CONFIG.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <Icon name="send" />
-            Contact
+            <Icon name="file" />
+            Resume
           </a>
         </li>
         {github ? (

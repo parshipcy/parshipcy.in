@@ -23,7 +23,14 @@ function buildCommands(navigate, pathname, search) {
     { label: 'Experience', icon: 'link', group: 'navigate', run: go('work') },
     { label: 'Projects', icon: 'link', group: 'navigate', run: go('projects') },
     { label: 'Open Source', icon: 'link', group: 'navigate', run: go('opensource') },
-    { label: 'Contact', icon: 'mail', group: 'navigate', run: go('mail') },
+    {
+      label: 'Email',
+      icon: 'mail',
+      group: 'connect',
+      run: () => {
+        window.location.href = `mailto:${CONFIG.email}`;
+      },
+    },
     {
       label: 'GitHub',
       icon: 'github',

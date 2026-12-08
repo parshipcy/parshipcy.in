@@ -1,16 +1,12 @@
-import { Link } from 'react-router-dom';
 import appleMusicLogo from '../assets/apple-music.png';
 import { CONFIG } from '../data/content';
 import { useLanyardListening } from '../hooks/useLanyardListening';
 import { Avatar } from './Avatar';
 import { Icon } from './Icon';
 import { RotatingHeadline } from './RotatingHeadline';
-import { sectionHref } from '../utils/homeSectionNav';
-import { useHomeSectionNav } from '../hooks/useHomeSectionNav';
-
 export function Hero() {
   const { live, track } = useLanyardListening(CONFIG.discordId);
-  const onNavClick = useHomeSectionNav();
+  const mailto = `mailto:${CONFIG.email}`;
 
   return (
     <section id="home" className="hero" aria-labelledby="name">
@@ -20,15 +16,11 @@ export function Hero() {
           <h1 id="name">{CONFIG.name}</h1>
           <RotatingHeadline />
           <div className="hero-pills">
-            <Link className="pill pill-solid" to="/resume">
-              <Icon name="file" />
-              Resume
-            </Link>
-            <a
-              className="pill pill-solid"
-              href={sectionHref('mail')}
-              onClick={(e) => onNavClick(e, 'mail')}
-            >
+            <a className="pill pill-solid" href={mailto}>
+              <Icon name="cal" />
+              Book a free call
+            </a>
+            <a className="pill pill-solid" href={mailto}>
               <Icon name="mail" />
               Send an email
             </a>

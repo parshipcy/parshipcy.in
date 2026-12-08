@@ -5,8 +5,8 @@ import { HomePage } from './pages/HomePage';
 import { OssPage } from './pages/OssPage';
 import { ProjectPage } from './pages/ProjectPage';
 import { ProjectsPage } from './pages/ProjectsPage';
-import { ResumePage } from './pages/ResumePage';
 import { HOME_SECTION_PATH_REDIRECTS } from './utils/homeSectionNav';
+import { ResumeRedirect } from './pages/ResumeRedirect';
 import './style.css';
 import './theme.css';
 
@@ -27,7 +27,7 @@ export default function App() {
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/project" element={<Navigate to="/projects" replace />} />
         <Route path="/project/:slug" element={<ProjectPage />} />
-        <Route path="/resume" element={<ResumePage />} />
+        <Route path="/resume" element={<ResumeRedirect />} />
         <Route path="*" element={<ErrorPage />} />
       </Routes>
     </BrowserRouter>

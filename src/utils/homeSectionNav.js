@@ -6,7 +6,6 @@ export const HOME_SECTION_IDS = new Set([
   'work',
   'opensource',
   'projects',
-  'mail',
 ]);
 
 export const HOME_SECTION_PATH_REDIRECTS = [...HOME_SECTION_IDS].filter(

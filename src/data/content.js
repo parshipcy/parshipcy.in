@@ -15,11 +15,13 @@ export const CONFIG = {
     'Full Stack',
   ],
   email: 'parshipchowdhury@gmail.com',
+  resumeUrl:
+    'https://drive.google.com/file/d/1z1M_U7eO0KBqjcc6IK5aBjQcTtzgjqWB/view?usp=sharing',
   intro:
     'I enjoy building web apps and contributing to open-source projects. I care about writing clean code and building useful things that solve real problems.',
   about: [
     'I am Parship, a Software Engineer who builds fullstack applications and contributes to opensource projects, with focus on building reliable software.',
-    'I work primarily with React, TypeScript, and Node.js, building applications end to end, from API design and backend logic to user interfaces.',
+    'I work primarily with React, TypeScript, and Node.js, building applications end to end. Also exploring Gen AI and integrating AI capabilities into applications.',
     'On the backend, I work with distributed systems and observability, focusing on reliability, correctness, and predictable failure handling.',
   ],
   focus: ['Observability', 'Open Source', 'Web Apps', 'Mentorship'],

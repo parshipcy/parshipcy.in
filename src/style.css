@@ -28,8 +28,8 @@
   --dotted-dot-length: 6px;
   --dotted-step: 14px;
   --scroll-track: #0a0a0a;
-  --scroll-thumb: #2b2b2b;
-  --scroll-thumb-hover: #3a3a3a;
+  --scroll-thumb: #525252;
+  --scroll-thumb-hover: #737373;
   --sec-gap: 32px;
   --contrib-0: #161616;
   --contrib-1: color-mix(in srgb, var(--ok) 28%, var(--bg2));
@@ -50,9 +50,9 @@
   --okbg: #e2f5e9;
   --shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
   --dotted-dot: color-mix(in srgb, var(--muted) 70%, var(--border));
-  --scroll-track: var(--bg2);
-  --scroll-thumb: #c5c5c0;
-  --scroll-thumb-hover: #a8a8a2;
+  --scroll-track: var(--bg);
+  --scroll-thumb: #a3a3a3;
+  --scroll-thumb-hover: #737373;
 }
 * {
   box-sizing: border-box;
@@ -62,6 +62,22 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-h) + 12px);
   -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+html::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+html::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+html::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 99px;
+}
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
 }
 html.lenis,
 html.lenis body {
@@ -1483,7 +1499,11 @@ html.palette-open .skip {
 #pal-list {
   max-height: min(340px, 50vh);
   overflow: auto;
-  padding: 6px;
+  padding: 0px 6px 6px;
+  scrollbar-width: none;
+}
+#pal-list::-webkit-scrollbar {
+  display: none;
 }
 #pal-list li {
   display: flex;

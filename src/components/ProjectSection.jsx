@@ -3,6 +3,7 @@ import { projectSlug } from '../data/content';
 import { saveHomeScroll } from '../utils/homeScroll';
 import { Icon } from './Icon';
 import { SectionHead } from './SectionHead';
+import { SkillChip } from './SkillChip';
 
 export function ProjectItem({ item }) {
   const tags = item.tags?.length
@@ -59,7 +60,9 @@ export function ProjectItem({ item }) {
         {tags.length ? (
           <ul className="proj-tags">
             {tags.map((tag) => (
-              <li key={tag}>{tag}</li>
+              <li key={tag}>
+                <SkillChip name={tag} compact />
+              </li>
             ))}
           </ul>
         ) : null}

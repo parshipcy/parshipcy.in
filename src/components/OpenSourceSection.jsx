@@ -28,10 +28,6 @@ function monthLabels(weeks) {
   return labels;
 }
 
-function mergedPrCount(org) {
-  return org.prs.filter((item) => item.kind !== 'issue').length;
-}
-
 function yearLabel(weeks) {
   const first = weeks[0]?.find((d) => d?.date)?.date;
   const lastWeek = weeks[weeks.length - 1] || [];
@@ -96,30 +92,22 @@ export function OpenSourceSection() {
                 {total.toLocaleString()} contributions in {years || 'the last year'}
               </p>
               <div className="contrib-orgs">
-                {OSS_REPOS.map((org) => {
-                  const merged = mergedPrCount(org);
-                  const owner = org.repo.split('/')[0];
-                  return (
-                    <a
-                      key={org.repo}
-                      className="contrib-org"
-                      href={org.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${org.name}, @${owner}, ${merged} merged pull request${merged === 1 ? '' : 's'}`}
-                    >
-                      <img
-                        className={org.logoCrop ? 'is-crop' : undefined}
-                        src={org.logo}
-                        alt=""
-                      />
-                      <span className="contrib-org-tip">
-                        @{owner} · {merged} merged PR
-                        {merged === 1 ? '' : 's'}
-                      </span>
-                    </a>
-                  );
-                })}
+                {OSS_REPOS.map((org) => (
+                  <a
+                    key={org.repo}
+                    className="contrib-org"
+                    href={org.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={org.name}
+                  >
+                    <img
+                      className={org.logoCrop ? 'is-crop' : undefined}
+                      src={org.logo}
+                      alt=""
+                    />
+                  </a>
+                ))}
               </div>
             </div>
           </>
