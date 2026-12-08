@@ -1,30 +1,66 @@
-import { Link } from 'react-router-dom';
 import { CONFIG } from '../data/content';
 import { OSS_REPOS } from '../data/opensource';
 import {
   contributionsToWeeks,
   useGitHubContributions,
 } from '../hooks/useGitHubContributions';
-import { saveHomeScroll } from '../utils/homeScroll';
-import { Icon } from './Icon';
 import { SectionHead } from './SectionHead';
+
+function monthLabels(weeks) {
+  const labels = [];
+  let last = '';
+  weeks.forEach((week) => {
+    const raw = week.find((d) => d?.date)?.date;
+    if (!raw) {
+      labels.push('');
+      return;
+    }
+    const m = new Date(`${raw}T00:00:00`).toLocaleString('en-US', {
+      month: 'short',
+    });
+    if (m !== last) {
+      labels.push(m);
+      last = m;
+    } else {
+      labels.push('');
+    }
+  });
+  return labels;
+}
 
 function mergedPrCount(org) {
   return org.prs.filter((item) => item.kind !== 'issue').length;
+}
+
+function yearLabel(weeks) {
+  const first = weeks[0]?.find((d) => d?.date)?.date;
+  const lastWeek = weeks[weeks.length - 1] || [];
+  const last = [...lastWeek].reverse().find((d) => d?.date)?.date;
+  if (!first || !last) return '';
+  const a = new Date(`${first}T00:00:00`).getFullYear();
+  const b = new Date(`${last}T00:00:00`).getFullYear();
+  return a === b ? String(a) : `${String(a).slice(2)}-${String(b).slice(2)}`;
 }
 
 export function OpenSourceSection() {
   const username = CONFIG.githubUsername;
   const { data, error } = useGitHubContributions(username);
   const weeks = contributionsToWeeks(data?.contributions);
+  const months = monthLabels(weeks);
+  const years = yearLabel(weeks);
   const total =
     data?.total?.lastYear ??
     data?.contributions?.reduce((sum, d) => sum + d.count, 0) ??
     0;
 
   return (
-    <section id="opensource" className="sec oss-sec" aria-labelledby="h-oss">
-      <SectionHead id="h-oss" title="Open Source" />
+    <section id="opensource" className="sec band" aria-labelledby="h-oss">
+      <SectionHead
+        id="h-oss"
+        title="Open Source"
+        to="/opensource"
+        label="View contributions"
+      />
 
       <div className="oss-graph rv">
         {error ? (
@@ -36,6 +72,11 @@ export function OpenSourceSection() {
               role="img"
               aria-label={`${total.toLocaleString()} GitHub contributions in the last year for ${username}`}
             >
+              <div className="contrib-months" aria-hidden="true">
+                {months.map((label, i) => (
+                  <span key={`${label}-${i}`}>{label}</span>
+                ))}
+              </div>
               <div className="contrib-graph">
                 {weeks.map((week, weekIndex) => (
                   <div className="contrib-week" key={weekIndex}>
@@ -52,7 +93,7 @@ export function OpenSourceSection() {
             </div>
             <div className="contrib-foot">
               <p className="contrib-total">
-                {total.toLocaleString()} contributions in the last year
+                {total.toLocaleString()} contributions in {years || 'the last year'}
               </p>
               <div className="contrib-orgs">
                 {OSS_REPOS.map((org) => {
@@ -88,15 +129,6 @@ export function OpenSourceSection() {
           </p>
         )}
       </div>
-      <Link
-        className="oss-more rv"
-        to="/opensource"
-        preventScrollReset
-        onClick={() => saveHomeScroll()}
-      >
-        View contributions
-        <Icon name="arrowUpRight" />
-      </Link>
     </section>
   );
 }

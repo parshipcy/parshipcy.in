@@ -1,34 +1,23 @@
-import logoSrc from '../assets/Parship.png';
+import { NavLink } from 'react-router-dom';
 import { Icon } from './Icon';
-import { useHomeSectionNav } from '../hooks/useHomeSectionNav';
-import { sectionHref } from '../utils/homeSectionNav';
 import { toggleTheme } from '../utils/themeTransition';
 
-const NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
-  { id: 'work', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'blog', label: 'Blog' },
-];
-
 export function Nav({ onPaletteOpen }) {
-  const onNavClick = useHomeSectionNav();
   return (
     <header className="nav">
-      <div className="wrap nav-in">
+      <div className="nav-in">
         <nav aria-label="Primary" className="nav-links">
-          {NAV_ITEMS.map(({ id, label }) => (
-            <a
-              key={id}
-              href={sectionHref(id)}
-              data-nav={id}
-              onClick={(e) => onNavClick(e, id)}
-            >
-              {label}
-            </a>
-          ))}
+          <NavLink to="/experience" data-nav="work">
+            Experience
+          </NavLink>
+          <NavLink to="/projects" data-nav="projects">
+            Projects
+          </NavLink>
+          <NavLink to="/opensource" data-nav="opensource">
+            Open Source
+          </NavLink>
         </nav>
-        <div className="nav-tools">
+        <div className="nav-end">
           <button
             type="button"
             className="kbd-btn"
@@ -42,6 +31,7 @@ export function Nav({ onPaletteOpen }) {
               <kbd>K</kbd>
             </span>
           </button>
+          <span className="nav-split" aria-hidden="true" />
           <button
             type="button"
             className="icon-btn"

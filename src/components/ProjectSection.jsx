@@ -1,19 +1,69 @@
 import { Link } from 'react-router-dom';
 import { projectSlug } from '../data/content';
+import { saveHomeScroll } from '../utils/homeScroll';
+import { Icon } from './Icon';
 import { SectionHead } from './SectionHead';
 
-export function ProjectItem({ item, compact = false }) {
+export function ProjectItem({ item }) {
+  const tags = item.tags?.length
+    ? item.tags
+    : String(item.highlights?.[0] || '')
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean);
+
   return (
-    <article className={compact ? 'proj-card proj-card--row rv' : 'proj-card rv'}>
-      <Link className="proj-card-link" to={`/project/${projectSlug(item)}`}>
+    <article className="proj-card rv">
+      <Link
+        className="proj-card-link"
+        to={`/project/${projectSlug(item)}`}
+        onClick={() => saveHomeScroll()}
+      >
         {item.image ? (
-          <img className="proj-card-img" src={item.image} alt="" />
+          <div className="proj-thumb">
+            <img className="proj-card-img" src={item.image} alt="" />
+          </div>
         ) : null}
-        <div className="proj-card-copy">
-          <h3>{item.title}</h3>
-          {item.description ? <p className="desc">{item.description}</p> : null}
-        </div>
       </Link>
+      <div className="proj-card-copy">
+        <div className="proj-card-head">
+          <h3>
+            <Link to={`/project/${projectSlug(item)}`}>{item.title}</Link>
+          </h3>
+          <div className="proj-actions">
+            {item.live ? (
+              <a
+                className="pill pill-mini"
+                href={item.live}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="live" />
+                Live
+              </a>
+            ) : null}
+            {item.url ? (
+              <a
+                className="pill pill-mini"
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="github" />
+                Code
+              </a>
+            ) : null}
+          </div>
+        </div>
+        {item.description ? <p className="desc">{item.description}</p> : null}
+        {tags.length ? (
+          <ul className="proj-tags">
+            {tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
     </article>
   );
 }
@@ -23,9 +73,14 @@ export function ProjectSection({ items, visible }) {
   const shown = items.slice(0, n);
 
   return (
-    <section id="projects" className="sec project-sec" aria-labelledby="h-projects">
-      <SectionHead id="h-projects" title="Projects" to="/projects" />
-      <div className="proj-scroller">
+    <section id="projects" className="sec band" aria-labelledby="h-projects">
+      <SectionHead
+        id="h-projects"
+        title="Projects"
+        to="/projects"
+        label="See all projects"
+      />
+      <div className="proj-grid">
         {shown.map((item) => (
           <ProjectItem key={item.title} item={item} />
         ))}

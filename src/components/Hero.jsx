@@ -1,31 +1,41 @@
 import { Link } from 'react-router-dom';
 import appleMusicLogo from '../assets/apple-music.png';
-import floatingCatGif from '../assets/floating-cat.gif';
 import { CONFIG } from '../data/content';
 import { useLanyardListening } from '../hooks/useLanyardListening';
 import { Avatar } from './Avatar';
 import { Icon } from './Icon';
-import { SocialLink } from './SocialLinks';
+import { RotatingHeadline } from './RotatingHeadline';
+import { sectionHref } from '../utils/homeSectionNav';
+import { useHomeSectionNav } from '../hooks/useHomeSectionNav';
 
 export function Hero() {
   const { live, track } = useLanyardListening(CONFIG.discordId);
+  const onNavClick = useHomeSectionNav();
 
   return (
     <section id="home" className="hero" aria-labelledby="name">
-      <div className="hero-bg" aria-hidden="true">
-        <img src={floatingCatGif} alt="" decoding="async" />
-      </div>
-      <div className="hero-top">
+      <div className="hero-profile">
         <Avatar />
-        <div>
-          <h1 id="name" className="stg">
-            {CONFIG.name}
-          </h1>
-          <p className="headline stg">{CONFIG.headline}</p>
+        <div className="hero-copy">
+          <h1 id="name">{CONFIG.name}</h1>
+          <RotatingHeadline />
+          <div className="hero-pills">
+            <Link className="pill pill-solid" to="/resume">
+              <Icon name="file" />
+              Resume
+            </Link>
+            <a
+              className="pill pill-solid"
+              href={sectionHref('mail')}
+              onClick={(e) => onNavClick(e, 'mail')}
+            >
+              <Icon name="mail" />
+              Send an email
+            </a>
+          </div>
         </div>
       </div>
-      <p className="intro stg">{CONFIG.intro}</p>
-      <p className="listening stg" hidden={!track}>
+      <p className="listening" hidden={!track}>
         {track ? (
           <>
             <span className="listen-logo">
@@ -45,15 +55,6 @@ export function Hero() {
           </>
         ) : null}
       </p>
-      <div className="socials stg">
-        {CONFIG.socials.map((s) => (
-          <SocialLink key={s.id} social={s} />
-        ))}
-      </div>
-      <Link className="resume-link stg" to="/resume">
-        Resume
-        <Icon name="arrowUpRight" />
-      </Link>
     </section>
   );
 }

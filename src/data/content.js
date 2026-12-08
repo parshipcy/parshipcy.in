@@ -8,9 +8,21 @@ const DISCORD_ID = '1320056783334539305';
 export const CONFIG = {
   name: 'Parship Chowdhury',
   headline: 'Software Developer',
+  headlines: [
+    'Software Developer',
+    'Open Source',
+    'Backend',
+    'Full Stack',
+  ],
   email: 'parshipchowdhury@gmail.com',
   intro:
     'I enjoy building web apps and contributing to open-source projects. I care about writing clean code and building useful things that solve real problems.',
+  about: [
+    'I am Parship, a Software Engineer who builds fullstack applications and contributes to opensource projects, with focus on building reliable software.',
+    'I work primarily with React, TypeScript, and Node.js, building applications end to end, from API design and backend logic to user interfaces.',
+    'On the backend, I work with distributed systems and observability, focusing on reliability, correctness, and predictable failure handling.',
+  ],
+  focus: ['Observability', 'Open Source', 'Web Apps', 'Mentorship'],
   discordId: DISCORD_ID,
   quote: {
     text: 'The only way to make sense out of change is to plunge into it, move with it, and join the dance.',
@@ -24,12 +36,6 @@ export const CONFIG = {
       label: 'LinkedIn',
       url: 'https://linkedin.com/in/parshipcy',
     },
-    { id: 'x', label: 'X', url: 'https://x.com/parshipcy' },
-    {
-      id: 'discord',
-      label: 'Discord',
-      url: `https://discord.com/users/${DISCORD_ID}`,
-    },
   ],
 };
 
@@ -37,12 +43,11 @@ export const EXPERIENCE = [
   {
     company: 'The Linux Foundation',
     logo: linuxFoundationLogo,
-    program: 'LFX Mentorship Term 3, 2026',
     type: 'LFX Mentor Term 3',
     role: 'Mentor',
-    period: 'Sep 2026 – Nov 2026',
+    period: 'Sep 2026 - Nov 2026',
+    duration: '3 mos',
     location: 'Remote',
-    url: 'https://mentorship.linuxfoundation.org/programs/36d66a45-bf3f-4bd2-8032-438436557e11',
     highlights: [
       'Mentored the OTel-native query migration, covering v3/OTLP validation, parsing, and native trace loading.',
       'Reviewed PRs consolidating callers around JaegerClient.',
@@ -52,12 +57,11 @@ export const EXPERIENCE = [
   {
     company: 'The Linux Foundation',
     logo: linuxFoundationLogo,
-    program: 'LFX Mentorship Term 1, 2026',
     type: 'LFX Mentee Term 1',
     role: 'Mentee',
-    period: 'Mar 2026 – May 2026',
+    period: 'Mar 2026 - May 2026',
+    duration: '3 mos',
     location: 'Remote',
-    url: 'https://mentorship.linuxfoundation.org/programs/d13df7c9-06d3-4589-bef8-c13e5c79c2a2',
     highlights: [
       'Migrated Jaeger UI from React Router v5 to v7, removing history, redux-first-history, and v5 compatibility layer.',
       'Replaced Redux URL synchronization with useLocation and useNavigate.',
@@ -82,6 +86,7 @@ export const PROJECTS = [
     image: dotcheckImage,
     period: '2026',
     kind: 'Personal',
+    tags: ['TypeScript', 'Node.js', 'Vitest'],
     url: 'https://github.com/parshipcy/dotcheck',
     highlights: [
       'TypeScript, Node.js, Vitest',
@@ -99,6 +104,7 @@ export const PROJECTS = [
     image: paperliteImage,
     period: '2026',
     kind: 'Personal',
+    tags: ['React', 'Socket.IO', 'MongoDB'],
     url: 'https://github.com/parshipcy/paperlite',
     highlights: [
       'React, Socket.IO, MongoDB',
@@ -116,6 +122,7 @@ export const PROJECTS = [
     image: secureapiImage,
     period: '2025',
     kind: 'Personal',
+    tags: ['Express', 'TypeScript', 'JWT'],
     url: 'https://github.com/parshipcy/secure-api',
     highlights: [
       'Express, TypeScript, JWT',
@@ -137,6 +144,25 @@ export function getProjectBySlug(slug) {
   return PROJECTS.find((item) => projectSlug(item) === resolved) ?? null;
 }
 
-export { BLOGS } from './blogs';
+export const VISIBLE = { projects: 2 };
 
-export const VISIBLE = { blog: 2, projects: 2 };
+export const SKILLS = [
+  { name: 'JavaScript', icon: 'javascript', invert: false },
+  { name: 'Python', icon: 'python', invert: false },
+  { name: 'TypeScript', icon: 'typescript', invert: false },
+  { name: 'SQL', icon: 'sql', invert: false },
+  { name: 'Vercel', icon: 'vercel', invert: true },
+  { name: 'Cursor', icon: 'cursor', invert: true },
+  { name: 'VS Code', icon: 'vscode', invert: false },
+  { name: 'React', icon: 'react', invert: false },
+  { name: 'React Testing Library', icon: 'testinglibrary', invert: false },
+  { name: 'Node.js', icon: 'nodejs', invert: false },
+  { name: 'Express.js', icon: 'express', invert: false },
+  { name: 'MongoDB', icon: 'mongodb', invert: false },
+  { name: 'Redis', icon: 'redis', invert: false },
+  { name: 'MySQL', icon: 'mysql', invert: false },
+  { name: 'YAML', icon: 'yaml', invert: false },
+  { name: 'Docker', icon: 'docker', invert: false },
+  { name: 'Git', icon: 'git', invert: false },
+  { name: 'Postman', icon: 'postman', invert: false },
+];

@@ -1,13 +1,16 @@
 import { useRef } from 'react';
-import { BlogSection } from '../components/BlogSection';
+import { AboutSection } from '../components/AboutSection';
+import { ConnectSection } from '../components/ConnectSection';
 import { ExperienceSection } from '../components/ExperienceSection';
 import { Hero } from '../components/Hero';
+import { HeroBanner } from '../components/HeroBanner';
 import { Layout } from '../components/Layout';
 import { MailSection } from '../components/MailSection';
 import { OpenSourceSection } from '../components/OpenSourceSection';
 import { ProjectSection } from '../components/ProjectSection';
-import snowfallGif from '../assets/snowfall.gif';
-import { BLOGS, CONFIG, EXPERIENCE, PROJECTS, VISIBLE } from '../data/content';
+import { SkillsSection } from '../components/SkillsSection';
+import { TalkCta } from '../components/TalkCta';
+import { CONFIG, EXPERIENCE, PROJECTS, VISIBLE } from '../data/content';
 import { useHomeScrollRestore } from '../hooks/useHomeScrollRestore';
 import { usePageObservers } from '../hooks/usePageObservers';
 import { useScrollToFromLocation } from '../hooks/useScrollToFromLocation';
@@ -21,16 +24,17 @@ export function HomePage() {
   return (
     <Layout>
       <main className="wrap" ref={mainRef}>
+        <HeroBanner />
         <Hero />
+        <AboutSection />
+        <ConnectSection />
         <ExperienceSection items={EXPERIENCE} />
         <OpenSourceSection />
-        <ProjectSection items={PROJECTS} />
-        <BlogSection items={BLOGS} visible={VISIBLE.blog} />
+        <ProjectSection items={PROJECTS} visible={VISIBLE.projects} />
+        <SkillsSection />
         <MailSection />
+        <TalkCta />
         <figure className="quote quote--scene rv">
-          <div className="quote-visual" aria-hidden="true">
-            <img src={snowfallGif} alt="" decoding="async" />
-          </div>
           <div className="quote-body">
             <span className="qmark" aria-hidden="true">
               &ldquo;

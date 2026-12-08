@@ -38,8 +38,8 @@ export function OssPage() {
                   }
                   src={group.logo}
                   alt=""
-                  width={40}
-                  height={40}
+                  width={28}
+                  height={28}
                 />
                 <span className="oss-repo-name">{group.name}</span>
               </a>

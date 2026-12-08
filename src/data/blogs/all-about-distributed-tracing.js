@@ -67,7 +67,7 @@ export const allAboutDistributedTracing = {
     { type: 'h3', text: 'Closing thought' },
     {
       type: 'p',
-      text: 'Distributed tracing changed how I read complex systems. Once you have used a trace view to solve a real incident, it is hard to go back to guessing from log timestamps alone. If you are starting out, pick one critical user flow, instrument it end to end, and follow a few traces in your backend’s UI—you will learn more in an afternoon than from a week of scattered log grep.',
+      text: 'Distributed tracing changed how I read complex systems. Once you have used a trace view to solve a real incident, it is hard to go back to guessing from log timestamps alone. If you are starting out, pick one critical user flow, instrument it end to end, and follow a few traces in your backend’s UI - you will learn more in an afternoon than from a week of scattered log grep.',
     },
     {
       type: 'p',

@@ -52,9 +52,9 @@ export function MailSection() {
   };
 
   return (
-    <section id="mail" className="sec mail-sec" aria-labelledby="h-mail">
-      <h2 id="h-mail" className="rv">
-        Mail
+    <section id="mail" className="sec band mail-sec" aria-labelledby="h-mail">
+      <h2 id="h-mail" className="sec-title rv">
+        Contact
       </h2>
       <form className="mail-form rv" onSubmit={onSubmit}>
         <label className="mail-field">

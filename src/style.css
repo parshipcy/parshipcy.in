@@ -1,26 +1,27 @@
 /* Tokens */
 :root {
-  --bg: #0d0d0d;
-  --bg2: #141414;
-  --card: #181818;
-  --text: #f2f2f2;
-  --muted: #999;
-  --border: #2a2a2a;
-  --accent: #8b9cff;
-  --ok: #3ddc84;
+  --bg: #0a0a0a;
+  --bg2: #111111;
+  --card: #0f0f0f;
+  --text: #f5f5f5;
+  --muted: #a1a1a1;
+  --border: #222222;
+  --accent: #e5e5e5;
+  --ok: #22c55e;
   --okbg: #10261a;
   --shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --fast: 0.18s;
   --slow: 0.5s;
   --font:
-    'Inter', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
-    Roboto, sans-serif;
-  --font-display:
-    'Instrument Serif', 'Iowan Old Style', 'Apple Garamond', Georgia, serif;
+    'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-display: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: 'Pixelify Sans', ui-sans-serif, sans-serif;
   --serif-m: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
-  --nav-h: 56px;
+  --nav-h: 52px;
   --content-max: 720px;
+  --page-pad: 36px;
   --site-bounds-gutter: max(16px, 22.5vw);
   --hero-bg-gutter: max(20px, 23vw);
   --dotted-dot: color-mix(in srgb, var(--muted) 78%, var(--border));
@@ -29,8 +30,8 @@
   --scroll-track: #0a0a0a;
   --scroll-thumb: #2b2b2b;
   --scroll-thumb-hover: #3a3a3a;
-  --sec-gap: 56px;
-  --contrib-0: #1a1a1a;
+  --sec-gap: 32px;
+  --contrib-0: #161616;
   --contrib-1: color-mix(in srgb, var(--ok) 28%, var(--bg2));
   --contrib-2: color-mix(in srgb, var(--ok) 48%, var(--bg2));
   --contrib-3: color-mix(in srgb, var(--ok) 72%, var(--bg2));
@@ -38,12 +39,12 @@
 }
 :root[data-theme='light'] {
   --contrib-0: #e8e8e4;
-  --bg: #f6f6f4;
-  --bg2: #efefec;
+  --bg: #fafafa;
+  --bg2: #f4f4f5;
   --card: #fff;
-  --text: #161616;
-  --muted: #6a6a6a;
-  --border: #e1e1dd;
+  --text: #171717;
+  --muted: #737373;
+  --border: #e5e5e5;
   --accent: #4a5bd9;
   --ok: #14803c;
   --okbg: #e2f5e9;
@@ -62,13 +63,20 @@ html {
   scroll-padding-top: calc(var(--nav-h) + 12px);
   -webkit-text-size-adjust: 100%;
 }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis-smooth {
+  scroll-behavior: auto !important;
+}
 #root {
   min-height: 100vh;
 }
 body {
   background: var(--bg);
   color: var(--text);
-  font: 15px/1.6 var(--font);
+  font: 17px/1.65 var(--font);
   overflow-x: hidden;
   min-height: 100vh;
   transition:
@@ -119,20 +127,8 @@ svg.icon-filled {
 .site-bounds::after,
 .nav::before,
 .nav-in::after {
-  content: '';
-  position: fixed;
-  width: 1px;
-  border: none;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    var(--dotted-dot) 0,
-    var(--dotted-dot) var(--dotted-dot-length),
-    transparent var(--dotted-dot-length),
-    transparent var(--dotted-step)
-  );
-  background-repeat: repeat-y;
-  background-position: center top;
-  pointer-events: none;
+  content: none;
+  display: none;
 }
 .site-bounds::before,
 .site-bounds::after {
@@ -387,13 +383,12 @@ kbd {
   align-items: center;
 }
 .avatar {
-  width: 96px;
-  height: 96px;
+  width: 84px;
+  height: 84px;
   flex: none;
   overflow: hidden;
-  border-radius: 50%;
-  opacity: 0;
-  animation: rise 0.6s var(--ease) 0.05s forwards;
+  border-radius: 10px;
+  opacity: 1;
   cursor: default;
 }
 .avatar img {
@@ -837,7 +832,7 @@ h2 {
   line-height: 1.5;
 }
 .exp-highlights li::before {
-  content: '–';
+  content: '-';
   position: absolute;
   left: 0;
   color: var(--muted);
@@ -1299,7 +1294,7 @@ h2 {
   background: transparent;
 }
 .quote-visual {
-  height: clamp(120px, 22vw, 168px);
+  height: clamp(72px, 14vw, 96px);
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 14px 14px 0 0;
@@ -1316,10 +1311,9 @@ h2 {
 }
 .quote-body {
   position: relative;
-  padding: 26px 28px;
+  padding: 16px 20px 18px;
   border: 1px solid var(--border);
-  border-top: none;
-  border-radius: 0 0 14px 14px;
+  border-radius: 14px;
   background: var(--bg2);
   overflow: hidden;
 }
@@ -1342,7 +1336,7 @@ h2 {
 blockquote {
   position: relative;
   color: var(--text);
-  font-size: 15.5px;
+  font-size: 16.5px;
 }
 figcaption {
   position: relative;
@@ -1435,14 +1429,12 @@ figcaption {
 
 /* palette */
 html.palette-open .site-shell,
-html.palette-open .site-bounds,
 html.palette-open .cursor-ghost,
 html.palette-open .skip {
   filter: blur(12px);
   pointer-events: none;
 }
 .site-shell,
-.site-bounds,
 .cursor-ghost {
   transition: filter 0.2s var(--ease);
 }
@@ -1533,6 +1525,7 @@ html.palette-open .skip {
   :root {
     --site-bounds-gutter: 16px;
     --hero-bg-gutter: 16px;
+    --page-pad: 28px;
   }
   .wrap {
     padding: 0 16px;
@@ -1564,6 +1557,9 @@ html.palette-open .skip {
 }
 
 @media (max-width: 640px) {
+  :root {
+    --page-pad: 22px;
+  }
   .proj-grid {
     grid-template-columns: 1fr;
   }
@@ -1629,27 +1625,27 @@ html.palette-open .skip {
     gap: 16px;
   }
   .quote-visual {
-    height: 120px;
+    height: 72px;
   }
   .quote-body {
-    padding: 22px 18px;
+    padding: 14px 16px 16px;
   }
   .qmark {
-    font-size: 140px;
-    bottom: -44px;
+    font-size: 110px;
+    bottom: -36px;
     left: 10px;
   }
   .page {
     padding: 24px 0 40px;
   }
   .oss-repo-title {
-    grid-template-columns: 32px 1fr;
-    column-gap: 10px;
+    grid-template-columns: 24px 1fr;
+    column-gap: 8px;
     font-size: 16px;
   }
   .oss-repo-logo {
-    width: 32px;
-    height: 32px;
+    width: 24px;
+    height: 24px;
   }
   .error-glitch {
     font-size: clamp(72px, 28vw, 120px);
@@ -1754,8 +1750,8 @@ html.palette-open .skip {
 }
 .oss-repo-title {
   display: grid;
-  grid-template-columns: 40px 1fr;
-  column-gap: 12px;
+  grid-template-columns: 28px 1fr;
+  column-gap: 10px;
   row-gap: 2px;
   align-items: center;
   font-size: 18px;
@@ -1771,12 +1767,12 @@ html.palette-open .skip {
 .oss-repo-logo {
   grid-column: 1;
   grid-row: 1 / span 2;
-  width: 40px;
-  height: 40px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: 6px;
   background: #fff;
-  padding: 4px;
+  padding: 3px;
   border: 1px solid var(--border);
 }
 .oss-repo-logo-crop {

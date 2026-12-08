@@ -2,8 +2,10 @@ import avatarSrc from '../assets/Parship.png';
 
 export function Avatar() {
   return (
-    <div className="avatar">
-      <img src={avatarSrc} alt="" width={96} height={96} decoding="async" />
+    <div className="avatar-frame">
+      <div className="avatar">
+        <img src={avatarSrc} alt="" width={80} height={80} decoding="async" />
+      </div>
     </div>
   );
 }

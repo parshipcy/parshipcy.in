@@ -22,8 +22,8 @@ function buildCommands(navigate, pathname, search) {
     { label: 'Home', icon: 'home', group: 'navigate', run: go('home') },
     { label: 'Experience', icon: 'link', group: 'navigate', run: go('work') },
     { label: 'Projects', icon: 'link', group: 'navigate', run: go('projects') },
-    { label: 'Blog', icon: 'link', group: 'navigate', run: go('blog') },
-    { label: 'Mail', icon: 'mail', group: 'navigate', run: go('mail') },
+    { label: 'Open Source', icon: 'link', group: 'navigate', run: go('opensource') },
+    { label: 'Contact', icon: 'mail', group: 'navigate', run: go('mail') },
     {
       label: 'GitHub',
       icon: 'github',
@@ -35,18 +35,6 @@ function buildCommands(navigate, pathname, search) {
       icon: 'linkedin',
       group: 'connect',
       run: social('linkedin'),
-    },
-    {
-      label: 'X',
-      icon: 'x',
-      group: 'connect',
-      run: social('x'),
-    },
-    {
-      label: 'Discord',
-      icon: 'discord',
-      group: 'connect',
-      run: social('discord'),
     },
   ].filter((c) => c.run);
 }

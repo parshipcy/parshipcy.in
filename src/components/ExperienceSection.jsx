@@ -1,19 +1,26 @@
+import { Link } from 'react-router-dom';
 import { SectionHead } from './SectionHead';
 
 export function ExpItem({ e, showDetails = false }) {
   const kind = e.type || e.program;
+  const meta = [
+    e.role,
+    e.location && `${e.location}${e.duration ? ` - ${e.duration}` : ''}`,
+  ]
+    .filter(Boolean)
+    .join(' • ');
+
   return (
     <article className="exp rv">
       <div className="exp-main">
         {e.logo ? (
-          <img className="exp-logo" src={e.logo} alt="" width={28} height={28} />
+          <img className="exp-logo" src={e.logo} alt="" width={40} height={40} />
         ) : null}
-        <p className="exp-line">
-          {e.type || e.role}
-          {' – '}
-          {e.company}
-        </p>
-        <div className="meta">{e.period}</div>
+        <div className="exp-copy">
+          <h3>{e.company}</h3>
+          <p className="exp-sub">{meta || sub}</p>
+        </div>
+        <div className="meta">{e.period.replace(/–/g, '-')}</div>
       </div>
       {showDetails ? (
         <div className="exp-detail">
@@ -63,11 +70,17 @@ export function ExpItem({ e, showDetails = false }) {
 
 export function ExperienceSection({ items }) {
   return (
-    <section id="work" className="sec work-sec" aria-labelledby="h-work">
-      <SectionHead id="h-work" title="Experience" to="/experience" />
+    <section id="work" className="sec band" aria-labelledby="h-work">
+      <SectionHead id="h-work" title="Experience" to="/experience" label="View all" />
       <div>
         {items.map((e) => (
-          <ExpItem key={e.company + e.period} e={e} />
+          <Link
+            key={e.company + e.period}
+            className="exp-link"
+            to="/experience"
+          >
+            <ExpItem e={e} />
+          </Link>
         ))}
       </div>
     </section>

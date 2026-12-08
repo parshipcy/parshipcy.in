@@ -20,9 +20,9 @@ export function ProjectsPage() {
           </Link>
           <h1 className="page-title">Projects</h1>
         </header>
-        <div className="proj-grid">
+        <div className="proj-grid proj-grid--page">
           {PROJECTS.map((item) => (
-            <ProjectItem key={item.title} item={item} compact />
+            <ProjectItem key={item.title} item={item} />
           ))}
         </div>
       </main>

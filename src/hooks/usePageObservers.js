@@ -33,7 +33,7 @@ export function usePageObservers(mainRef) {
               }
             });
           },
-          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+          { threshold: 0.01, rootMargin: '0px 0px 0px 0px' },
         );
 
     main.querySelectorAll('.rv').forEach((el) => {
@@ -47,6 +47,11 @@ export function usePageObservers(mainRef) {
         '--d',
         `${Math.min([...sibs].indexOf(el), 6) * 70}ms`,
       );
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 8 && rect.bottom > 0) {
+        el.classList.add('in');
+        return;
+      }
       rv.observe(el);
     });
 

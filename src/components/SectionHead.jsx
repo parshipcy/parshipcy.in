@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
 import { saveHomeScroll } from '../utils/homeScroll';
+import { Icon } from './Icon';
 
 export function SectionHead({ id, title, to, label = 'See all' }) {
   return (
     <div className="sec-head rv">
-      <h2 id={id}>{title}</h2>
+      <h2 id={id} className="sec-title">
+        {title}
+      </h2>
       {to ? (
         <Link
           className="sec-see-all"
@@ -13,6 +16,7 @@ export function SectionHead({ id, title, to, label = 'See all' }) {
           onClick={() => saveHomeScroll()}
         >
           {label}
+          <Icon name="arrowUpRight" />
         </Link>
       ) : null}
     </div>

@@ -1,9 +1,19 @@
+import { getLenis } from './lenis';
 import { reduced } from './motion';
 
 export function scrollToSection(id) {
   const el = document.getElementById(id);
   if (!el) return false;
-  el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  const lenis = getLenis();
+  if (lenis && !reduced) {
+    const navH =
+      parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--nav-h'),
+      ) || 64;
+    lenis.scrollTo(el, { offset: -(navH + 12), duration: 1.15 });
+  } else {
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
   return true;
 }
 
