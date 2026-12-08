@@ -10,9 +10,8 @@ export const CONFIG = {
   headline: 'Software Developer',
   headlines: [
     'Software Developer',
-    'Open Source',
-    'Backend',
-    'Full Stack',
+    'Backend Engineer',
+    'FullStack Engineer',
   ],
   email: 'parshipchowdhury@gmail.com',
   resumeUrl:
