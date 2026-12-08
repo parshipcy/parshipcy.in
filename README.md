@@ -1,14 +1,8 @@
 ## Overview
 
-**parshipcy.in** is my personal portfolio and a place to document my journey as a software engineer.
+[**parshipcy.in**](https://parshipcy.in) is my personal portfolio and a place to document my journey as a software engineer.
 
 It brings together my professional experience, open-source contributions, projects, and technical writing in one place. The website is designed with a focus on simplicity, smooth interactions, and a minimal user experience.
-
-## Deployment
-
-The portfolio is deployed at [**parshipcy.in**](https://parshipcy.in).
-
-The project uses Vercel for hosting and deployment.
 
 ## Connect
 
