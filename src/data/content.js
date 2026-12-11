@@ -14,7 +14,7 @@ export const CONFIG = {
   email: 'parshipchowdhury@gmail.com',
   calUrl: 'https://cal.com/parshipcy/15min',
   resumeUrl:
-    'https://drive.google.com/file/d/1z1M_U7eO0KBqjcc6IK5aBjQcTtzgjqWB/view?usp=sharing',
+    'https://drive.google.com/file/d/15CFhvnnc2Fe7a-I3RXlhocpU_70HSQOE/view?usp=sharing',
   intro:
     'I enjoy building web apps and contributing to open-source projects. I care about writing clean code and building useful things that solve real problems.',
   about: [

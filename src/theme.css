@@ -211,12 +211,6 @@ body {
   transform: rotate(45deg);
 }
 
-.avatar-frame.tip {
-  align-self: flex-start;
-  height: fit-content;
-  z-index: 2;
-}
-
 h1,
 h2,
 h3,

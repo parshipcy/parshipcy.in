@@ -416,21 +416,6 @@ kbd {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: filter 0.2s;
-}
-.avatar:hover img {
-  animation: px 0.4s steps(4) 1;
-}
-@keyframes px {
-  0% {
-    filter: blur(0);
-  }
-  40% {
-    filter: blur(2px) contrast(1.6);
-  }
-  100% {
-    filter: blur(0);
-  }
 }
 h1,
 h2,
