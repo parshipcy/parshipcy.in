@@ -3,8 +3,6 @@ import dotcheckImage from '../assets/dotcheck.png';
 import paperliteImage from '../assets/paperlite.png';
 import secureapiImage from '../assets/secureapi.png';
 
-const DISCORD_ID = '1320056783334539305';
-
 export const CONFIG = {
   name: 'Parship Chowdhury',
   headline: 'Software Developer',
@@ -24,7 +22,6 @@ export const CONFIG = {
     'On the backend, I work with distributed systems and observability, focusing on reliability, correctness, and predictable failure handling.',
   ],
   focus: ['Observability', 'Open Source', 'Web Apps', 'Mentorship'],
-  discordId: DISCORD_ID,
   quote: {
     text: 'The only way to make sense out of change is to plunge into it, move with it, and join the dance.',
     by: '- Alan Watts',

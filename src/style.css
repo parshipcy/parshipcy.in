@@ -456,35 +456,6 @@ h1 {
 .intro {
   margin-top: 16px;
 }
-.listening {
-  margin-top: 12px;
-  color: var(--muted);
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-size: 14px;
-}
-.listen-logo {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  overflow: hidden;
-  border-radius: 4px;
-}
-.listen-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.22);
-  display: block;
-}
-.listen-live {
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--ok);
-}
 .socials {
   display: flex;
   gap: 6px;

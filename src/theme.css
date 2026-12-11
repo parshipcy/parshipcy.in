@@ -456,11 +456,6 @@ h2,
   font-size: 11px;
 }
 
-.listening {
-  margin-top: 14px;
-  font-size: 13px;
-}
-
 .about-list {
   display: grid;
   gap: 10px;
