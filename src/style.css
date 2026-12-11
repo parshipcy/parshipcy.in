@@ -27,6 +27,8 @@
   --dotted-dot: color-mix(in srgb, var(--muted) 78%, var(--border));
   --dotted-dot-length: 6px;
   --dotted-step: 14px;
+  --hero-banner-bg: #070707;
+  --hero-dot: 232, 232, 232;
   --scroll-track: #0a0a0a;
   --scroll-thumb: #525252;
   --scroll-thumb-hover: #737373;
@@ -50,6 +52,8 @@
   --okbg: #e2f5e9;
   --shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
   --dotted-dot: color-mix(in srgb, var(--muted) 70%, var(--border));
+  --hero-banner-bg: #f0f0f0;
+  --hero-dot: 38, 38, 38;
   --scroll-track: var(--bg);
   --scroll-thumb: #a3a3a3;
   --scroll-thumb-hover: #737373;

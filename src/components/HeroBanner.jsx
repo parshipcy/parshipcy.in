@@ -21,6 +21,14 @@ export function HeroBanner() {
     let raf = 0;
     let width = 0;
     let height = 0;
+    let dotRgb = '232, 232, 232';
+
+    const syncDotColor = () => {
+      const raw = getComputedStyle(document.documentElement)
+        .getPropertyValue('--hero-dot')
+        .trim();
+      if (raw) dotRgb = raw;
+    };
 
     const resize = () => {
       const rect = wrap.getBoundingClientRect();
@@ -88,7 +96,7 @@ export function HeroBanner() {
 
           const size = 2.2 + glow * 3.4;
           const alpha = 0.16 + glow * 0.82;
-          ctx.fillStyle = `rgba(232, 232, 232, ${alpha})`;
+          ctx.fillStyle = `rgba(${dotRgb}, ${alpha})`;
           const left = x - size / 2;
           const top = y - size / 2;
           ctx.beginPath();
@@ -105,15 +113,26 @@ export function HeroBanner() {
     };
 
     resize();
+    syncDotColor();
     wrap.addEventListener('pointermove', onMove);
     wrap.addEventListener('pointerleave', onLeave);
     wrap.addEventListener('pointerdown', onClick);
     window.addEventListener('resize', resize);
 
+    const themeObserver = new MutationObserver(() => {
+      syncDotColor();
+      if (reduced) draw(performance.now());
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+
     if (reduced) {
       draw(performance.now());
       cancelAnimationFrame(raf);
       return () => {
+        themeObserver.disconnect();
         wrap.removeEventListener('pointermove', onMove);
         wrap.removeEventListener('pointerleave', onLeave);
         wrap.removeEventListener('pointerdown', onClick);
@@ -125,6 +144,7 @@ export function HeroBanner() {
 
     return () => {
       cancelAnimationFrame(raf);
+      themeObserver.disconnect();
       wrap.removeEventListener('pointermove', onMove);
       wrap.removeEventListener('pointerleave', onLeave);
       wrap.removeEventListener('pointerdown', onClick);

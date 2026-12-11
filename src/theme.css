@@ -237,7 +237,7 @@ h2,
   overflow: hidden;
   cursor: default;
   touch-action: manipulation;
-  background: #070707;
+  background: var(--hero-banner-bg);
 }
 
 .hero-banner canvas {
