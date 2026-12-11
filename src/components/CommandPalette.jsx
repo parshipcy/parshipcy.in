@@ -211,7 +211,7 @@ export function CommandPalette({ open, onOpen, onClose }) {
   );
 }
 
-export function usePaletteShortcut(open, onOpen, closePalette) {
+function usePaletteShortcut(open, onOpen, closePalette) {
   useEffect(() => {
     const onKey = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {

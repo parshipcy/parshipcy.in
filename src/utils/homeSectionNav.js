@@ -21,11 +21,6 @@ export function sectionToLocation(id) {
   };
 }
 
-export function sectionHref(id) {
-  const { pathname, search } = sectionToLocation(id);
-  return `${pathname}${search}`;
-}
-
 export function isHomeSectionPath(pathname) {
   return pathname === '/';
 }

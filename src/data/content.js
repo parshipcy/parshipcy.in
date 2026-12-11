@@ -5,7 +5,6 @@ import secureapiImage from '../assets/secureapi.png';
 
 export const CONFIG = {
   name: 'Parship Chowdhury',
-  headline: 'Software Developer',
   headlines: [
     'Software Developer',
     'Backend Engineer',
@@ -15,14 +14,11 @@ export const CONFIG = {
   calUrl: 'https://cal.com/parshipcy/15min',
   resumeUrl:
     'https://drive.google.com/file/d/15CFhvnnc2Fe7a-I3RXlhocpU_70HSQOE/view?usp=sharing',
-  intro:
-    'I enjoy building web apps and contributing to open-source projects. I care about writing clean code and building useful things that solve real problems.',
   about: [
     'I am Parship, a Software Engineer who builds fullstack applications and contributes to opensource projects, with focus on building reliable software.',
     'I work primarily with React, TypeScript, and Node.js, building applications end to end. Also exploring Gen AI and integrating AI capabilities into applications.',
     'On the backend, I work with distributed systems and observability, focusing on reliability, correctness, and predictable failure handling.',
   ],
-  focus: ['Observability', 'Open Source', 'Web Apps', 'Mentorship'],
   quote: {
     text: 'The only way to make sense out of change is to plunge into it, move with it, and join the dance.',
     by: '- Alan Watts',

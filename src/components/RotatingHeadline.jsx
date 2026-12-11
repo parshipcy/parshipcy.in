@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CONFIG } from '../data/content';
 
-const ROLES = CONFIG.headlines?.length
-  ? CONFIG.headlines
-  : [CONFIG.headline];
+const ROLES = CONFIG.headlines;
 
 export function RotatingHeadline() {
   const [index, setIndex] = useState(0);

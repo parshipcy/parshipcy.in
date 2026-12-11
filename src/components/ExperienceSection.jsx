@@ -18,7 +18,7 @@ export function ExpItem({ e, showDetails = false }) {
         ) : null}
         <div className="exp-copy">
           <h3>{e.company}</h3>
-          <p className="exp-sub">{meta || sub}</p>
+          <p className="exp-sub">{meta}</p>
         </div>
         <div className="meta">{e.period.replace(/–/g, '-')}</div>
       </div>

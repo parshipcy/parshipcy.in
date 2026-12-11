@@ -26,9 +26,9 @@ export function ProjectPage() {
             All projects
           </Link>
           <h1 className="page-title">{item.title}</h1>
-          <p className="proj-detail-meta">
-            {[item.kind, item.period].filter(Boolean).join(' · ')}
-          </p>
+          {item.period ? (
+            <p className="proj-detail-meta">{item.period}</p>
+          ) : null}
         </header>
         {item.image ? (
           <img className="proj-detail-img rv" src={item.image} alt="" />
