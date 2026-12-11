@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import { CommandPalette, useModKeyLabel } from './CommandPalette';
@@ -11,6 +12,7 @@ export function Layout({ children }) {
   useModKeyLabel();
   useSmoothScroll();
   useScrollToTop();
+  useDocumentTitle();
 
   return (
     <>

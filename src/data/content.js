@@ -84,7 +84,6 @@ export const PROJECTS = [
       'dotcheck checks that a project .env matches .env.example before CI. It reports missing, empty, and unused keys without printing values, so secrets stay off the log. Optional keys, --strict mode, and a non-zero exit code make it straightforward to run in GitHub Actions.',
     image: dotcheckImage,
     period: '2026',
-    kind: 'Personal',
     tags: ['TypeScript', 'Node.js', 'Vitest'],
     url: 'https://github.com/parshipcy/dotcheck',
     highlights: [
@@ -102,7 +101,6 @@ export const PROJECTS = [
       'paperlite is a real-time collaborative document editor. Several people can edit the same doc over Socket.IO with Quill, share a URL, auto-save to MongoDB, and export to PDF.',
     image: paperliteImage,
     period: '2026',
-    kind: 'Personal',
     tags: ['React', 'Socket.IO', 'MongoDB'],
     url: 'https://github.com/parshipcy/paperlite',
     highlights: [
@@ -120,7 +118,6 @@ export const PROJECTS = [
       'secureapi is an Express REST API with cookie-based JWT sessions and role-based access control. Admin, creator, and visitor roles gate protected book routes for add, update, and delete.',
     image: secureapiImage,
     period: '2025',
-    kind: 'Personal',
     tags: ['Express', 'TypeScript', 'JWT'],
     url: 'https://github.com/parshipcy/secure-api',
     highlights: [
