@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { AboutSection } from '../components/AboutSection';
-import { ConnectSection } from '../components/ConnectSection';
 import { ExperienceSection } from '../components/ExperienceSection';
 import { Hero } from '../components/Hero';
 import { HeroBanner } from '../components/HeroBanner';
@@ -26,7 +25,6 @@ export function HomePage() {
         <HeroBanner />
         <Hero />
         <AboutSection />
-        <ConnectSection />
         <ExperienceSection items={EXPERIENCE} />
         <OpenSourceSection />
         <ProjectSection items={PROJECTS} visible={VISIBLE.projects} />

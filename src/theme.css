@@ -453,23 +453,40 @@ h2,
   border: 0;
 }
 
-.hero-pills,
-.connect-pills {
+.hero-pills {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.hero-pills {
-  margin: 0;
-  flex: none;
-  align-items: center;
+.hero-social {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  transition:
+    color var(--fast),
+    background var(--fast),
+    border-color var(--fast);
 }
 
-.connect-pills {
-  margin-top: 0;
+.hero-social svg {
+  width: 15px;
+  height: 15px;
+}
+
+.hero-social:hover {
+  color: var(--text);
+  background: var(--card);
+  border-color: var(--muted);
 }
 
 .pill {
