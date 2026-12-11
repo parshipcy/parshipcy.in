@@ -113,6 +113,14 @@ export function CommandPalette({ open, onOpen, onClose }) {
 
   usePaletteShortcut(open, onOpen, closePalette);
 
+  useEffect(() => {
+    if (!open) return undefined;
+    document.getElementById(`opt-${safeSel}`)?.scrollIntoView({
+      block: 'nearest',
+    });
+    return undefined;
+  }, [open, safeSel]);
+
   const onInputKeyDown = (e) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();

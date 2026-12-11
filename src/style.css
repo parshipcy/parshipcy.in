@@ -1435,7 +1435,7 @@ html.palette-open .skip {
   z-index: 100;
   display: grid;
   place-items: start center;
-  padding: 14vh 16px 16px;
+  padding: min(14vh, 64px) 16px 16px;
   background: color-mix(in srgb, var(--bg) 28%, transparent);
   opacity: 0;
   transition: opacity 0.2s var(--ease);
@@ -1449,6 +1449,9 @@ html.palette-open .skip {
 .pal-box {
   width: 100%;
   max-width: 520px;
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -1462,6 +1465,7 @@ html.palette-open .skip {
 }
 #pal-input {
   width: 100%;
+  flex: none;
   padding: 16px 18px;
   background: none;
   border: 0;
@@ -1472,13 +1476,27 @@ html.palette-open .skip {
   outline: 0;
 }
 #pal-list {
-  max-height: min(340px, 50vh);
-  overflow: auto;
-  padding: 0px 6px 6px;
-  scrollbar-width: none;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: min(340px, calc(100dvh - 140px));
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 6px 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
 }
 #pal-list::-webkit-scrollbar {
-  display: none;
+  width: 6px;
+}
+#pal-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+#pal-list::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 99px;
+}
+#pal-list::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
 }
 #pal-list li {
   display: flex;
@@ -1508,6 +1526,19 @@ html.palette-open .skip {
 #pal-list .grp-icon svg {
   width: 14px;
   height: 14px;
+}
+
+@media (max-height: 560px) {
+  .pal {
+    padding: 12px;
+    place-items: center;
+  }
+  .pal-box {
+    max-height: calc(100dvh - 24px);
+  }
+  #pal-list {
+    max-height: none;
+  }
 }
 
 @media (max-width: 1040px) {
@@ -1543,7 +1574,7 @@ html.palette-open .skip {
     min-width: 420px;
   }
   .pal {
-    padding: 10vh 12px 12px;
+    padding: 12px;
   }
   .error-page {
     min-height: calc(100vh - var(--nav-h) - 160px);
@@ -1634,13 +1665,13 @@ html.palette-open .skip {
     padding: 24px 0 40px;
   }
   .oss-repo-title {
-    grid-template-columns: 24px 1fr;
+    grid-template-columns: 28px 1fr;
     column-gap: 8px;
     font-size: 16px;
   }
   .oss-repo-logo {
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
   }
   .error-glitch {
     font-size: clamp(72px, 28vw, 120px);
@@ -1745,7 +1776,7 @@ html.palette-open .skip {
 }
 .oss-repo-title {
   display: grid;
-  grid-template-columns: 28px 1fr;
+  grid-template-columns: 34px 1fr;
   column-gap: 10px;
   row-gap: 2px;
   align-items: center;
@@ -1762,8 +1793,8 @@ html.palette-open .skip {
 .oss-repo-logo {
   grid-column: 1;
   grid-row: 1 / span 2;
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
   border-radius: 6px;
   background: #fff;
