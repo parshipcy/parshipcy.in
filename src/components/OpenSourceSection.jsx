@@ -28,22 +28,11 @@ function monthLabels(weeks) {
   return labels;
 }
 
-function yearLabel(weeks) {
-  const first = weeks[0]?.find((d) => d?.date)?.date;
-  const lastWeek = weeks[weeks.length - 1] || [];
-  const last = [...lastWeek].reverse().find((d) => d?.date)?.date;
-  if (!first || !last) return '';
-  const a = new Date(`${first}T00:00:00`).getFullYear();
-  const b = new Date(`${last}T00:00:00`).getFullYear();
-  return a === b ? String(a) : `${String(a).slice(2)}-${String(b).slice(2)}`;
-}
-
 export function OpenSourceSection() {
   const username = CONFIG.githubUsername;
   const { data, error } = useGitHubContributions(username);
   const weeks = contributionsToWeeks(data?.contributions);
   const months = monthLabels(weeks);
-  const years = yearLabel(weeks);
   const total =
     data?.total?.lastYear ??
     data?.contributions?.reduce((sum, d) => sum + d.count, 0) ??
@@ -89,7 +78,7 @@ export function OpenSourceSection() {
             </div>
             <div className="contrib-foot">
               <p className="contrib-total">
-                {total.toLocaleString()} contributions in {years || 'the last year'}
+                {total.toLocaleString()} contributions in the last year
               </p>
               <div className="contrib-orgs">
                 {OSS_REPOS.map((org) => (

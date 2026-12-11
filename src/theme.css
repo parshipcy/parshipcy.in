@@ -142,6 +142,81 @@ body {
   border-radius: 999px;
 }
 
+.tip {
+  position: relative;
+}
+
+.tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  z-index: 80;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #262626;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.tip::before {
+  content: '';
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 50%;
+  z-index: 81;
+  width: 10px;
+  height: 10px;
+  background: #262626;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 1px;
+}
+
+@media (hover: hover) {
+  .tip:hover::after,
+  .tip:hover::before,
+  .tip:focus-visible::after,
+  .tip:focus-visible::before {
+    opacity: 1;
+  }
+}
+
+.nav .tip::after {
+  top: calc(100% + 22px);
+}
+
+.nav .tip::before {
+  top: calc(100% + 17px);
+}
+
+#theme-toggle.tip::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+#theme-toggle.tip::before {
+  left: auto;
+  right: 10px;
+  transform: rotate(45deg);
+}
+
+.avatar-frame.tip {
+  align-self: flex-start;
+  height: fit-content;
+  z-index: 2;
+}
+
 h1,
 h2,
 h3,

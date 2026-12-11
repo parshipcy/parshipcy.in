@@ -20,7 +20,8 @@ export function Nav({ onPaletteOpen }) {
         <div className="nav-end">
           <button
             type="button"
-            className="kbd-btn"
+            className="kbd-btn tip"
+            data-tip="Open command palette"
             aria-label="Open command palette"
             aria-haspopup="dialog"
             onClick={onPaletteOpen}
@@ -34,8 +35,9 @@ export function Nav({ onPaletteOpen }) {
           <span className="nav-split" aria-hidden="true" />
           <button
             type="button"
-            className="icon-btn"
+            className="icon-btn tip"
             id="theme-toggle"
+            data-tip="Toggle theme"
             aria-label="Toggle theme"
             onClick={toggleTheme}
           >
