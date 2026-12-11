@@ -5,7 +5,9 @@ export function TalkCtaButton({ className = '' }) {
   return (
     <a
       className={`talk-cta-btn${className ? ` ${className}` : ''}`}
-      href={`mailto:${CONFIG.email}`}
+      href={CONFIG.calUrl}
+      target="_blank"
+      rel="noopener noreferrer"
     >
       <span className="talk-cta-inner">
         <span className="talk-cta-avatar">

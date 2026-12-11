@@ -13,7 +13,12 @@ export function Hero() {
           <h1 id="name">{CONFIG.name}</h1>
           <RotatingHeadline />
           <div className="hero-pills">
-            <a className="pill pill-solid" href={mailto}>
+            <a
+              className="pill pill-solid"
+              href={CONFIG.calUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Icon name="cal" />
               Book a free call
             </a>

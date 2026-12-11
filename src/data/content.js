@@ -12,6 +12,7 @@ export const CONFIG = {
     'FullStack Engineer',
   ],
   email: 'parshipchowdhury@gmail.com',
+  calUrl: 'https://cal.com/parshipcy/15min',
   resumeUrl:
     'https://drive.google.com/file/d/1z1M_U7eO0KBqjcc6IK5aBjQcTtzgjqWB/view?usp=sharing',
   intro:
